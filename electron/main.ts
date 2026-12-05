@@ -311,11 +311,17 @@ function syncStartupShortcut(enabled: boolean) {
       'Startup',
       'JarvisNotch.vbs'
     );
-    const projectRoot = path.resolve(__dirname, '..');
-    const electronExe = path.join(projectRoot, 'node_modules', 'electron', 'dist', 'electron.exe');
     if (enabled) {
-      const vbsContent = `Set WshShell = CreateObject("WScript.Shell")\r\nWshShell.CurrentDirectory = "${projectRoot}"\r\nWshShell.Run """${electronExe}"" .", 1, False\r\n`;
-      fs.writeFileSync(startupVbs, vbsContent, 'utf-8');
+      if (app.isPackaged) {
+        const exePath = process.execPath;
+        const vbsContent = `Set WshShell = CreateObject("WScript.Shell")\r\nWshShell.Run """${exePath}""", 1, False\r\n`;
+        fs.writeFileSync(startupVbs, vbsContent, 'utf-8');
+      } else {
+        const projectRoot = path.resolve(__dirname, '..');
+        const electronExe = path.join(projectRoot, 'node_modules', 'electron', 'dist', 'electron.exe');
+        const vbsContent = `Set WshShell = CreateObject("WScript.Shell")\r\nWshShell.CurrentDirectory = "${projectRoot}"\r\nWshShell.Run """${electronExe}"" .", 1, False\r\n`;
+        fs.writeFileSync(startupVbs, vbsContent, 'utf-8');
+      }
     } else if (fs.existsSync(startupVbs)) {
       fs.unlinkSync(startupVbs);
     }

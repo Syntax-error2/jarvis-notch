@@ -38,13 +38,17 @@
   "build": {
     "appId": "com.jarvis.notch",
     "productName": "Jarvis Notch",
+    "directories": {
+      "output": "release"
+    },
     "files": [
       "dist/**/*",
       "dist-electron/**/*",
       "package.json"
     ],
     "win": {
-      "target": "portable"
+      "target": "portable",
+      "signAndEditExecutable": false
     }
   }
 }

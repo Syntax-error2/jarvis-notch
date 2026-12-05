@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+}
+
+/* Subtle custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+/* Notch spring physics */
+.notch-spring {
+  transition:
+    width 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms ease;
+}
+
+/* Machined obsidian shell */
+.obsidian-shell {
+  background: linear-gradient(180deg, #040507 0%, #07090d 65%, #090c12 100%);
+  box-shadow:
+    0 22px 60px rgba(0, 0, 0, 0.92),
+    0 4px 16px rgba(0, 0, 0, 0.7),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    inset 1px 0 0 rgba(255, 255, 255, 0.05),
+    inset -1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Recessed instrument bay with subtle micro-dot grid */
+.instrument-bay {
+  background-color: #0b0d12;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 14px 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -1px 12px rgba(0, 0, 0, 0.65);
+}
+
+/* Tactile recessed hardware switch */
+.hardware-key {
+  background: linear-gradient(180deg, #13161d 0%, #0d1016 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+.hardware-key:hover {
+  background: linear-gradient(180deg, #191d26 0%, #11151d 100%);
+}
+
+/* 3D spherical lighting for the Jarvis orbs */
+.orb-white {
+  background: radial-gradient(
+    circle at 32% 26%,
+    #ffffff 0%,
+    #eef4f8 40%,
+    #c4d3df 76%,
+    #7f95a8 100%
+  );
+}
+
+.orb-purple {
+  background: radial-gradient(
+    circle at 35% 28%,
+    #e9d5ff 0%,
+    #a855f7 48%,
+    #6b21a8 85%,
+    #3b0764 100%
+  );
+}
+
+.orb-red {
+  background: radial-gradient(
+    circle at 35% 28%,
+    #fecaca 0%,
+    #ef4444 48%,
+    #991b1b 85%,
+    #450a0a 100%
+  );
+}
+
+.orb-cyan {
+  background: radial-gradient(
+    circle at 35% 28%,
+    #ccfbf1 0%,
+    #2dd4bf 48%,
+    #0f766e 85%,
+    #042f2e 100%
+  );
+}
+
+.orb-emerald {
+  background: radial-gradient(
+    circle at 35% 28%,
+    #bbf7d0 0%,
+    #34d399 48%,
+    #047857 85%,
+    #022c22 100%
+  );
+}
+
+@keyframes eyeBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+.animate-blink {
+  animation: eyeBlink 4.6s ease-in-out infinite;
+}
+
+@keyframes slowOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-orbit {
+  animation: slowOrbit 22s linear infinite;
+}
+
+@keyframes horizonScan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.animate-horizon-scan {
+  animation: horizonScan 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}

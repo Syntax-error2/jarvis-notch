@@ -372,7 +372,7 @@ export default function App() {
           width="14"
           height="14"
           viewBox="0 0 14 14"
-          className="shrink-0 text-[#040507] -mr-[1px]"
+          className="shrink-0 text-[#050608] -mr-[1px]"
           aria-hidden="true"
         >
           <path d="M0 0 H14 V14 C14 6.268 7.732 0 0 0 Z" fill="currentColor" />
@@ -473,27 +473,15 @@ export default function App() {
               )}
             </div>
 
-            {/* 1.5px LIVING HORIZON LIGHT BAR */}
-            <div className="absolute bottom-0 left-3 right-3 h-[1.5px] bg-white/[0.06] overflow-hidden rounded-full">
-              {activeTimer ? (
+            {/* Clean timer progress indicator only when a timer is active */}
+            {activeTimer && (
+              <div className="absolute bottom-0 left-4 right-4 h-[1.5px] bg-white/[0.06] overflow-hidden rounded-full">
                 <div
                   style={{ width: `${timerProgress}%`, backgroundColor: '#fbbf24' }}
-                  className="h-full transition-all duration-500 shadow-[0_0_8px_#fbbf24]"
+                  className="h-full transition-all duration-500"
                 />
-              ) : shellCurrent?.status === 'running' || isThinking ? (
-                <div
-                  style={{ backgroundColor: accentHex }}
-                  className="h-full w-1/3 animate-horizon-scan shadow-[0_0_10px_currentColor]"
-                />
-              ) : (
-                <div
-                  style={{
-                    background: `linear-gradient(90deg, transparent, ${accentHex}, transparent)`,
-                  }}
-                  className="h-full w-full opacity-45"
-                />
-              )}
-            </div>
+              </div>
+            )}
           </button>
         ) : (
           /* EXPANDED JARVIS HUD */
@@ -629,7 +617,7 @@ export default function App() {
           width="14"
           height="14"
           viewBox="0 0 14 14"
-          className="shrink-0 text-[#040507] -ml-[1px]"
+          className="shrink-0 text-[#050608] -ml-[1px]"
           aria-hidden="true"
         >
           <path d="M14 0 H0 V14 C0 6.268 6.268 0 14 0 Z" fill="currentColor" />
